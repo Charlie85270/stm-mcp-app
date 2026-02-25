@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ────────────────────────────────────────────────────────────────── */
+/* Loaded via next/font/google in layout.tsx — CSS vars set on <html> */
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  --bg-base:     #070a0f;
+  --bg-surface:  #0c1018;
+  --bg-panel:    #111820;
+  --bg-elevated: #18222e;
+  --bg-hover:    #1e2c3a;
+
+  --border:      rgba(255,255,255,0.06);
+  --border-md:   rgba(255,255,255,0.10);
+  --border-hi:   rgba(255,255,255,0.16);
+
+  --text-hi:     #dce8f4;
+  --text-base:   #8aa4be;
+  --text-dim:    #3d5468;
+  --text-ghost:  #1e2f40;
+
+  --accent:      #00d4aa;
+  --accent-glow: rgba(0, 212, 170, 0.25);
+  --accent-dim:  rgba(0, 212, 170, 0.10);
+
+  --occ-green:   #22c55e;
+  --occ-yellow:  #f59e0b;
+  --occ-orange:  #f97316;
+  --occ-red:     #ef4444;
+  --occ-blue:    #3b7fff;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-md); }
+
+/* ── Leaflet overrides ───────────────────────────────────────────────────── */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: var(--bg-base);
+}
+
+/* Lighten dark map tiles so streets are clearly visible (like reference screenshot) */
+.leaflet-tile-pane {
+  filter: brightness(1.5);
+}
+
+.leaflet-control-attribution {
+  background: rgba(7,10,15,0.75) !important;
+  color: var(--text-ghost) !important;
+  font-size: 9px !important;
+  border-top-left-radius: 6px !important;
+}
+.leaflet-control-attribution a { color: var(--text-dim) !important; }
+
+.leaflet-control-zoom a {
+  background: var(--bg-surface) !important;
+  color: var(--text-base) !important;
+  border: 1px solid var(--border) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: var(--bg-elevated) !important;
+  color: var(--accent) !important;
+}
+.leaflet-control-zoom-in  { border-radius: 8px 8px 0 0 !important; }
+.leaflet-control-zoom-out { border-radius: 0 0 8px 8px !important; }
+
+/* Leaflet popup dark theme */
+.leaflet-popup-content-wrapper {
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-md) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+  color: var(--text-hi) !important;
+}
+.leaflet-popup-tip { background: var(--bg-panel) !important; }
+.leaflet-popup-close-button { color: var(--text-dim) !important; }
+.leaflet-popup-close-button:hover { color: var(--text-hi) !important; }
+
+/* ── Bus icon ─────────────────────────────────────────────────────────────── */
+.bus-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ── Route direction animation ───────────────────────────────────────────── */
+@keyframes route-flow {
+  from { stroke-dashoffset: 16; }
+  to   { stroke-dashoffset: 0; }
+}
+.route-direction-flow {
+  animation: route-flow 1.2s linear infinite;
+  pointer-events: none !important;
+}
+
+/* ── Live pulse ──────────────────────────────────────────────────────────── */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 4px transparent; }
+}
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+/* ── Sidebar slide-in ────────────────────────────────────────────────────── */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.panel-enter {
+  animation: slide-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

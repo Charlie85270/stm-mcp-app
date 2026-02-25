@@ -1,0 +1,13 @@
+certs/
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.turbo/
+.next/
+*.tsbuildinfo
+coverage/
+*.log
+.DS_Store
+.vercel

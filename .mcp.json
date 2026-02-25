@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "stm-transit": {
+      "command": "node",
+      "args": ["apps/mcp/dist/index.js"],
+      "cwd": "/Users/charlie/Documents/stm-mcp-app",
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "API_URL": "http://localhost:3001",
+        "WEB_URL": "http://localhost:3000"
+      }
+    }
+  }
+}
